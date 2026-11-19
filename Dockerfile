@@ -17,7 +17,7 @@
 # Intel apt repo at all; we install Intel's own release .debs, hash-locked.
 FROM python:3.12-slim-trixie
 
-ARG COMFY_REF=v0.45.0
+ARG COMFY_REF=v0.46.0
 
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
@@ -59,7 +59,7 @@ WORKDIR /app
 RUN curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors \
         "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/${COMFY_REF}.tar.gz" \
         -o /tmp/comfy.tar.gz \
-    && echo "408670ede5da641b30a2b3f1e39e5b84d75c12357e75695416a6e6cc5bcbc4bb  /tmp/comfy.tar.gz" | sha256sum -c - \
+    && echo "1281a61ab7b5f32b4d771c4f89633573eadcd820f5e1e93e92c261f54ac3890a  /tmp/comfy.tar.gz" | sha256sum -c - \
     && tar -xzf /tmp/comfy.tar.gz -C /app --strip-components=1 \
     && rm /tmp/comfy.tar.gz
 
